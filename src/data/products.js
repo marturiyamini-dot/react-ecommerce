@@ -3,36 +3,57 @@ const products = [
   {
     id: 1,
     name: "iPhone 15",
-    price: 59999,
+    company: "Apple",
     category: "Mobiles",
-image: "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"  },
+    color: "Black",
+    price: 59999,
+    description:
+      "Apple iPhone 15 features an A16 Bionic chip, advanced dual camera system, Dynamic Island and Super Retina XDR display.",
+image:" https://i.ebayimg.com/images/g/xmIAAOSwva1nioZD/s-l2400.png" 
+ },
   {
     id: 2,
     name: "Samsung S24",
-    price: 74999,
+    company: "Samsung",
     category: "Mobiles",
-    image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=500"
+    color: "Violet",
+    price: 74999,
+    description:
+      "Samsung Galaxy S24 features Galaxy AI, a powerful processor, Dynamic AMOLED display and professional-quality cameras.",
+image: "https://www.cleverbuy.de/media/67/d5/b8/1772457671/1_7d64ce2b717dc2a9.png"
   },
   {
     id: 3,
     name: "Headphones",
-    price: 8999,
+    company: "Sony",
     category: "Electronics",
-    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+    color: "Black",
+    price: 8999,
+    description:
+      "Sony headphones provide immersive sound, comfortable ear cushions and excellent audio performance.",
+image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
   },
   {
     id: 4,
     name: "HP Laptop",
-    price: 89999,
+    company: "HP",
     category: "Laptops",
-    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"
+    color: "Silver",
+    price: 89999,
+    description:
+      "HP laptop offers reliable performance, a high-quality display and smooth multitasking for work and entertainment.",
+image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400"
   },
   {
     id: 5,
     name: "Smart Watch",
-    price: 4999,
+    company: "Noise",
     category: "Accessories",
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+    color: "Black",
+    price: 4999,
+    description:
+      "Noise smartwatch includes fitness tracking, heart rate monitoring, smart notifications and a stylish display.",
+image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
   }
 ];
 
