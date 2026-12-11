@@ -3,44 +3,73 @@ import { useParams, Link } from "react-router-dom";
 import products from "../data/products";
 
 function ProductDetails({ onAddToCart }) {
+
+  // Get product ID from URL
   const { id } = useParams();
 
+  // Find selected product
   const product = products.find(
     (item) => item.id === Number(id)
   );
 
+  // Handle invalid product
   if (!product) {
-    return <h2>Product Not Found</h2>;
+    return (
+      <div className="not-found">
+        <h2>Product Not Found</h2>
+
+        <p>
+          The product you are looking for does not exist.
+        </p>
+
+        <Link to="/products">
+          Back to Products
+        </Link>
+      </div>
+    );
   }
 
   return (
-    <div className="container">
-      <div className="product-details">
+    <div className="product-details">
 
-        <img src={product.image} alt={product.name} />
+      {/* PRODUCT IMAGE */}
+      <img
+        src={product.image.trim()}
+        alt={product.name}
+      />
 
-        <div className="details-info">
-          <h1>{product.name}</h1>
+      <div>
 
-          <p>Company: {product.company}</p>
-          <p>Category: {product.category}</p>
-          <p>Color: {product.color}</p>
-          <p>Description: {product.description}</p>
+        {/* PRODUCT NAME */}
+        <h1>{product.name}</h1>
 
-          <h2>
-            Price: ₹{product.price.toLocaleString("en-IN")}
-          </h2>
+        {/* COMPANY */}
+        <h3>Company: {product.company}</h3>
 
-          <button onClick={() => onAddToCart(product)}>
-            Add to Cart
-          </button>
+        {/* PRICE */}
+        <h2>
+          Price: ₹{product.price.toLocaleString("en-IN")}
+        </h2>
 
-          <br /><br />
+        {/* CATEGORY */}
+        <p>Category: {product.category}</p>
 
-          <Link to="/products">Back to Products</Link>
-        </div>
+        {/* COLOR */}
+        <p>Color: {product.color}</p>
+
+        {/* DESCRIPTION */}
+        <p>{product.description}</p>
+
+        {/* ADD TO CART */}
+        <button
+          className="add-cart-btn"
+          onClick={() => onAddToCart(product, 1)}
+        >
+          Add to Cart
+        </button>
 
       </div>
+
     </div>
   );
 }
