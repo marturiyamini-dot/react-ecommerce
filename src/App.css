@@ -406,6 +406,37 @@ button {
   cursor: pointer;
 }
 
+/* ASSIGNMENT 3 - FORM VALIDATION */
+
+.auth-form .error-message {
+  color: #e63946;
+  font-size: 13px;
+  margin: 5px 0 10px;
+  min-height: 15px;
+}
+
+.auth-form .success-message {
+  color: #198754;
+  background-color: #e6ffed;
+  padding: 12px;
+  border-radius: 5px;
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.auth-form .show-password {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+.auth-form .show-password input {
+  width: auto;
+}
+
 /* RESPONSIVE TABLET */
 
 @media (max-width: 1024px) {

@@ -1,24 +1,43 @@
 
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 
 function Login() {
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const navigate = useNavigate();
+  const [errors, setErrors] = useState({});
+  const [success, setSuccess] = useState("");
+
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = (e) => {
     e.preventDefault();
 
-    if (!email || !password) {
-      alert("Please enter email and password");
-      return;
+    let newErrors = {};
+
+    if (!email.trim()) {
+      newErrors.email = "Email is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      newErrors.email = "Enter a valid email address";
     }
 
-    alert("Login Successful!");
+    if (!password) {
+      newErrors.password = "Password is required";
+    } else if (password.length < 6) {
+      newErrors.password = "Password must contain at least 6 characters";
+    }
 
-    navigate("/products");
+    setErrors(newErrors);
+    setSuccess("");
+
+    if (Object.keys(newErrors).length === 0) {
+      setSuccess("Login successful! Welcome to MyStore.");
+
+      setEmail("");
+      setPassword("");
+    }
   };
 
   return (
@@ -26,43 +45,47 @@ function Login() {
 
       <form className="auth-form" onSubmit={handleLogin}>
 
-        <h2>Login</h2>
+        <h2>Welcome Back</h2>
 
-        {/* EMAIL */}
-        <label>Email Address</label>
+        {success && (
+          <p className="success-message">{success}</p>
+        )}
 
+        <label>Email</label>
         <input
           type="email"
           placeholder="Enter your email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          required
         />
+        <p className="error-message">{errors.email}</p>
 
-        {/* PASSWORD */}
         <label>Password</label>
-
         <input
-          type="password"
+          type={showPassword ? "text" : "password"}
           placeholder="Enter your password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          required
         />
+        <p className="error-message">{errors.password}</p>
 
-        {/* LOGIN BUTTON */}
-        <button type="submit">
-          Login
-        </button>
+        <label className="show-password">
+          <input
+            type="checkbox"
+            checked={showPassword}
+            onChange={(e) => setShowPassword(e.target.checked)}
+          />
+          Show Password
+        </label>
 
-        {/* REGISTER LINK */}
+        <button type="submit">Login</button>
+
         <p className="auth-link">
           Don't have an account?
           <Link to="/register"> Register</Link>
         </p>
 
       </form>
-
     </div>
   );
 }
